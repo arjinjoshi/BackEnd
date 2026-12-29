@@ -1,7 +1,7 @@
 import chalk from "chalk";
 import { writeFile, readFile, mkdir } from "node:fs/promises";
 
-interface DatasType {
+interface DataType {
     value1?: number;
     value2?: number;
     operation?: string;
@@ -16,7 +16,7 @@ export const operationToBePerformed = (operation:string, value1:number, value2:n
             await mkdir("output", { recursive: true });
             const newDate = new Date().toISOString();
             
-            let data:DatasType = {
+            let data:DataType = {
                 value1: value1,
                 value2: value2,
                 operation: operation,
@@ -27,7 +27,7 @@ export const operationToBePerformed = (operation:string, value1:number, value2:n
                 const outputFilePath = __dirname + `/../output/${error}${newDate}.json`;
                 await writeFile(outputFilePath, JSON.stringify(data, null, 2), "utf-8");
                 const response = await readFile(outputFilePath, "utf-8");
-                const parsedData: DatasType = JSON.parse(response);
+                const parsedData: DataType = JSON.parse(response);
                 console.log(chalk.red(parsedData.error));
                 return;
             }
@@ -61,7 +61,7 @@ export const operationToBePerformed = (operation:string, value1:number, value2:n
                 const outputFilePath = __dirname + `/../output/${error}${newDate}.json`;
                 await writeFile(outputFilePath, JSON.stringify(data, null, 2), "utf-8");
                 const response = await readFile(outputFilePath, "utf-8");
-                const parsedData: DatasType = JSON.parse(response);
+                const parsedData: DataType = JSON.parse(response);
                 console.log(chalk.red(parsedData.error));
                 return;
             }else{

@@ -21,7 +21,9 @@ export const validateQueryParams = (schema: z.ZodType<any>) => (
             })
         }
     
-
+        // console.log(result);
+        // req.query = result.data;
+        // req.query = {... result.data};
         Object.keys(req.query).forEach(key => delete req.query[key]);
         Object.assign(req.query, result.data);
 

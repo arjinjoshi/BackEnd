@@ -1,7 +1,7 @@
 import { Router } from "express";
 import * as studentTrackerController from "../controllers/studentTracker"
 import { validateParams, validateQueryParams, validateRequestBody } from "../middlewares/validator";
-import { createStudent, deleteStudent, fetchAll, fetchById, updateStudentBody, updateStudentParams } from "../schemas/budgetTracker";
+import { createStudent, deleteStudent, fetchAll, fetchById, updateStudentBody, updateStudentParams } from "../schemas/studentTracker";
 
 
 
